@@ -1,0 +1,31 @@
+version: "3.9"
+services:
+
+  database:
+    hostname: database
+    image: "postgres:13.2-alpine"
+    env_file:
+      - database.env
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: pg_isready -U $$POSTGRES_USER
+      interval: 5s
+      timeout: 1s
+      retries: 5
+
+  migrations:
+    image: flyway/flyway:9
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - ./src/main/resources/db/migration:/flyway/sql:ro
+    env_file:
+      - database.env
+    command: migrate
+
+volumes:
+  db-data:
