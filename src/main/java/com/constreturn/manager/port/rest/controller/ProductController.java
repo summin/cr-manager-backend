@@ -1,9 +1,9 @@
-package com.constreturn.manager.controller;
+package com.constreturn.manager.port.rest.controller;
 
-import com.constreturn.manager.dto.ProductRequest;
-import com.constreturn.manager.entity.Product;
-import com.constreturn.manager.service.ProductService;
-import com.constreturn.manager.util.JwtUtil;
+import com.constreturn.manager.domain.product.dto.ProductRequestDto;
+import com.constreturn.manager.domain.product.Product;
+import com.constreturn.manager.application.ProductService;
+import com.constreturn.manager.infrastructure.config.JwtUtil;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:3001")
 public class ProductController {
     private final ProductService productService;
     private final JwtUtil jwtUtil;
@@ -26,7 +26,7 @@ public class ProductController {
 
     @PostMapping
     public ResponseEntity<Product> addProduct(
-            @Valid @RequestBody ProductRequest request,
+            @Valid @RequestBody ProductRequestDto request,
             @RequestHeader("Authorization") String authHeader) {
         try {
             String token = authHeader.substring(7); // Remove "Bearer " prefix
@@ -37,7 +37,7 @@ public class ProductController {
             }
 
             // Get user ID from token
-            Long userId = jwtUtil.extractUserId(token);
+            String userId = jwtUtil.extractUserId(token);
             if (userId == null) {
                 return ResponseEntity.status(401).build();
             }

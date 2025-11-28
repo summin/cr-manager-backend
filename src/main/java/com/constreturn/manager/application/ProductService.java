@@ -1,31 +1,30 @@
-package com.constreturn.manager.service;
+package com.constreturn.manager.application;
 
-import com.constreturn.manager.dto.ProductRequest;
-import com.constreturn.manager.entity.Product;
-import com.constreturn.manager.repository.ProductRepository;
+import com.constreturn.manager.domain.product.dto.ProductRequestDto;
+import com.constreturn.manager.domain.product.Product;
+import com.constreturn.manager.domain.product.IProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
-@Transactional
 public class ProductService {
-    private final ProductRepository productRepository;
+    private final IProductRepository productRepository;
 
     @Autowired
-    public ProductService(ProductRepository productRepository) {
+    public ProductService(IProductRepository productRepository) {
         this.productRepository = productRepository;
     }
 
-    public Product addProduct(ProductRequest request, Long userId) {
+    public Product addProduct(ProductRequestDto request, String userId) {
         Product product = new Product();
         product.setName(request.getName());
         product.setDescription(request.getDescription());
         product.setPrice(request.getPrice());
         product.setCategory(request.getCategory());
         product.setCreatedBy(userId);
+        product.setCreatedAt(LocalDateTime.now());
         
         return productRepository.save(product);
     }

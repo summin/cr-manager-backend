@@ -1,11 +1,11 @@
-package com.constreturn.manager.dto;
+package com.constreturn.manager.domain.product.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
-public class ProductRequest {
+public class ProductRequestDto {
     @NotBlank(message = "Product name is required")
     private String name;
 
@@ -17,8 +17,7 @@ public class ProductRequest {
     private String category;
 
 
-
-    public ProductRequest(String name, String description, BigDecimal price, String category) {
+    public ProductRequestDto(String name, String description, BigDecimal price, String category) {
         this.name = name;
         this.description = description;
         this.price = price;

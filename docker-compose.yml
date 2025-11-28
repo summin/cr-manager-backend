@@ -3,29 +3,22 @@ services:
 
   database:
     hostname: database
-    image: "postgres:13.2-alpine"
+    image: "mongo:7.0"
     env_file:
       - database.env
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGODB_DATABASE}
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - mongodb-data:/data/db
     ports:
-      - "5432:5432"
+      - "27017:27017"
     healthcheck:
-      test: pg_isready -U $$POSTGRES_USER
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
       interval: 5s
-      timeout: 1s
+      timeout: 3s
       retries: 5
 
-  migrations:
-    image: flyway/flyway:9
-    depends_on:
-      database:
-        condition: service_healthy
-    volumes:
-      - ./src/main/resources/db/migration:/flyway/sql:ro
-    env_file:
-      - database.env
-    command: migrate
-
 volumes:
-  db-data:
+  mongodb-data:

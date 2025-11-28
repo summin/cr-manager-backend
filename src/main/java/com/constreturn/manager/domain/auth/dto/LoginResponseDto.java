@@ -1,14 +1,14 @@
-package com.constreturn.manager.dto;
+package com.constreturn.manager.domain.auth.dto;
 
-public class LoginResponse {
+public class LoginResponseDto {
     private String token;
     private String username;
-    private Long userId;
+    private String userId;
 
-    public LoginResponse() {
+    public LoginResponseDto() {
     }
 
-    public LoginResponse(String token, String username, Long userId) {
+    public LoginResponseDto(String token, String username, String userId) {
         this.token = token;
         this.username = username;
         this.userId = userId;
@@ -30,11 +30,11 @@ public class LoginResponse {
         this.username = username;
     }
 
-    public Long getUserId() {
+    public String getUserId() {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(String userId) {
         this.userId = userId;
     }
 }

@@ -7,47 +7,47 @@ Spring Boot backend application for product management with user authentication.
 - Java 21
 - Maven
 - Spring Boot 3.2.0
-- PostgreSQL
-- JDBC (Non-ORM)
+- MongoDB
+- Spring Data MongoDB (ODM)
 - JWT for authentication
 
 ## Prerequisites
 
 - Java 21 or higher
 - Maven 3.6+
-- PostgreSQL 12+
+- MongoDB 7.0+ (or use Docker)
 
 ## Setup
 
-1. **Create PostgreSQL Database**
+1. **Start MongoDB**
 
-```sql
-CREATE DATABASE productdb;
+Using Docker Compose:
+```bash
+docker-compose up -d database
 ```
+
+Or install MongoDB locally and start the service.
 
 2. **Update Database Configuration**
 
-Edit `src/main/resources/application.properties`:
+Edit `database.env`:
 ```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/productdb
-spring.datasource.username=your_username
-spring.datasource.password=your_password
+MONGODB_HOSTNAME=localhost
+MONGODB_PORT=27017
+MONGODB_DATABASE=service
+MONGODB_USER=admin
+MONGODB_PASSWORD=your_password
+MONGODB_URI=mongodb://admin:your_password@localhost:27017/service?authSource=admin
 ```
 
-3. **Initialize Database Schema**
-
-Run the SQL script `src/main/resources/schema.sql` in your PostgreSQL database:
-```bash
-psql -U postgres -d productdb -f src/main/resources/V1__schema.sql
-```
-
-Or manually execute the SQL statements from the schema.sql file.
+The database will be automatically created on first connection.
 
 4. **Build and Run**
 
 ```bash
 mvn clean install
 mvn spring-boot:run
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 The application will start on `http://localhost:8080`
@@ -63,7 +63,7 @@ The application will start on `http://localhost:8080`
 
 - `POST /api/auth/login`
   - Request body: `{ "username": "admin", "password": "admin123" }`
-  - Response: `{ "token": "...", "username": "admin", "userId": 1 }`
+  - Response: `{ "token": "...", "username": "admin", "userId": "..." }`
 
 ### Products
 
@@ -87,16 +87,15 @@ The application will start on `http://localhost:8080`
 
 ```
 backend/
-├── src/main/java/com/mobilede/products/
-│   ├── config/          # Security and configuration
-│   ├── controller/      # REST controllers
-│   ├── dao/            # Data Access Objects (JDBC)
-│   ├── dto/            # Data Transfer Objects
-│   ├── model/          # Domain models
-│   ├── service/        # Business logic
-│   └── util/           # Utilities (JWT)
+├── src/main/java/com/constreturn/manager/
+│   ├── application/     # Business logic services
+│   ├── domain/          # Domain models and repositories
+│   │   ├── auth/       # User authentication domain
+│   │   └── product/    # Product domain
+│   ├── infrastructure/ # Infrastructure configuration
+│   │   └── config/      # Security, JWT, MongoDB config
+│   └── port/           # Ports (REST controllers)
 └── src/main/resources/
-    ├── application.properties
-    └── schema.sql
+    └── application-dev.properties
 ```
 

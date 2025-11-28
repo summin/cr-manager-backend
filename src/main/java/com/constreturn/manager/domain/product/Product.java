@@ -1,49 +1,42 @@
-package com.constreturn.manager.entity;
+package com.constreturn.manager.domain.product;
 
-import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "products", indexes = {
-    @Index(name = "idx_products_name", columnList = "name"),
-    @Index(name = "idx_products_category", columnList = "category")
-})
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
+
+@Document(collection = "products")
 public class Product {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
 
-    @Column(nullable = false, length = 255)
+    @Indexed
+    @Field("name")
     private String name;
 
-    @Column(columnDefinition = "TEXT")
+    @Field("description")
     private String description;
 
-    @Column(nullable = false, precision = 10, scale = 2)
+    @Field("price")
     private BigDecimal price;
 
-    @Column(length = 100)
+    @Indexed
+    @Field("category")
     private String category;
 
-    @Column(name = "created_by", nullable = false)
-    private Long createdBy;
+    @Field("created_by")
+    private String createdBy;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Field("created_at")
     private LocalDateTime createdAt;
-
-    @PrePersist
-    protected void onCreate() {
-        if (createdAt == null) {
-            createdAt = LocalDateTime.now();
-        }
-    }
 
     public Product() {
     }
 
-    public Product(Long id, String name, String description, BigDecimal price, 
-                   String category, Long createdBy, LocalDateTime createdAt) {
+    public Product(String id, String name, String description, BigDecimal price, String category, String createdBy, LocalDateTime createdAt) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -53,11 +46,11 @@ public class Product {
         this.createdAt = createdAt;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -93,11 +86,11 @@ public class Product {
         this.category = category;
     }
 
-    public Long getCreatedBy() {
+    public String getCreatedBy() {
         return createdBy;
     }
 
-    public void setCreatedBy(Long createdBy) {
+    public void setCreatedBy(String createdBy) {
         this.createdBy = createdBy;
     }
 
