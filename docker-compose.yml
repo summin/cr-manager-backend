@@ -5,16 +5,13 @@ services:
     hostname: database
     image: "mongo:7.0"
     env_file:
-      - database.env
+      - ./database.env
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD}
       MONGO_INITDB_DATABASE: ${MONGODB_DATABASE}
-      MONGODB_USER: ${MONGODB_USER}
-      MONGODB_PASSWORD: ${MONGODB_PASSWORD}
-      MONGODB_DATABASE: ${MONGODB_DATABASE}
     volumes:
-      - mongodb-data:/data/db
+      - db-data:/data/db
     ports:
       - "27017:27017"
     healthcheck:
@@ -40,4 +37,4 @@ services:
       - database
 
 volumes:
-  mongodb-data:
+  db-data:
